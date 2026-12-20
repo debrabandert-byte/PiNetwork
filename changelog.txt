@@ -1,0 +1,7 @@
+## What's New in v3.2.0
+
+- **Smarter WSL2 Memory & Swap Allocation:** Automatically sets `.wslconfig` RAM to 50% of system memory (capped at 12GB) with proportional swap sizing.
+- **Modern WSL2 Optimizations:** Added `autoMemoryReclaim=gradual`, `dnsTunneling=true`, `autoProxy=true`, and `pageReporting=true` for better stability and lower memory overhead.
+- **Network Profile Detection:** Automatically checks if your active network adapter is set to `Public` or `Private` and warns you if the firewall rule won't apply.
+- **Clearer Defender Feedback:** Shows which specific Docker folders were excluded (or notes when only processes are covered on a fresh install).
+- **Stability & Input Fixes:** Improved handling of special characters in Windows profile paths and standardized `[Y/N]` prompts.
