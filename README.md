@@ -1,4 +1,4 @@
-# PI NODE GUIDED AUTO-SETUP (v3.1.2)
+# PI NODE GUIDED AUTO-SETUP (v3.2.0)
 
 Welcome, Pioneer!
 
@@ -10,7 +10,7 @@ This script helps you prepare your Windows PC for a stable, continuous Pi Node s
 
 This repository contains:
 
-- The main setup script: `Pi Node Setup 3.1.2_GIT.bat`
+- The main setup script: `Pi Node Setup 3.2.0_GIT.bat`
 - `README.md`
 - `LICENSE` (MIT License)
 
@@ -23,7 +23,7 @@ No third-party binaries or installers are bundled in this repository. Docker Des
 
 ## 2. HOW TO PROCEED
 
-1. Right-click `Pi Node Setup 3.1.2_GIT.bat`.
+1. Right-click `Pi Node Setup 3.2.0_GIT.bat`.
 2. Select **Run as administrator**.
 3. Choose your preferred setup mode:
 
@@ -43,7 +43,7 @@ A system restart may be required to complete certain configuration changes.
 
 ### Official download links
 
-- Docker Desktop: https://www.docker.com/products/docker-desktop/
+- Docker Desktop: https://docker.com/products/docker-desktop/
 - Pi Node: https://minepi.com/pi-node/
 
 ## 3. WINDOWS SECURITY AND SYSTEM CONFIGURATION
@@ -52,8 +52,9 @@ Depending on your selected options and configuration, the script may:
 
 - Disable AC sleep timeout (`0` minutes) so your PC stays awake while plugged in.
 - Add an inbound Windows Firewall rule for TCP ports `31400–31409` on the **Private** network profile only.
-- Optionally add Microsoft Defender exclusions for Docker and WSL2 folders/processes (requires separate `[Y/N]` confirmation, recommended to lower RAM and CPU load).
-- Configure WSL2 resources and memory allocation in `.wslconfig` (with an automatic `.bak` backup of any existing `.wslconfig`).
+- Optionally add Microsoft Defender exclusions for Docker folders and Docker/WSL2 processes (requires separate `[Y/N]` confirmation, recommended to lower CPU and disk load).
+- Configure WSL2 resources in `.wslconfig` (allocates 50% of physical RAM capped at 12GB with proportional swap, enables memory reclaim/DNS tunneling, and creates an automatic `.bak` backup of any existing `.wslconfig`).
+- Check your active network adapter's firewall profile (`Private` vs. `Public`) so you know whether inbound ports can reach your node.
 
 These changes are intended to support a stable Pi Node environment.
 
@@ -71,7 +72,7 @@ The script provides guidance and displays your active network adapter details fo
 
 Router configuration depends on your router model and internet provider.
 
-Opening ports does not guarantee that your node will be externally reachable. Your network configuration and internet provider may impose additional restrictions.
+Opening ports does not guarantee that your node will be externally reachable. Your network configuration and internet provider may impose additional restrictions (such as CGNAT).
 
 ## 5. SYSTEM REQUIREMENTS AND PERFORMANCE
 
